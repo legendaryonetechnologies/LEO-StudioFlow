@@ -184,7 +184,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex h-full flex-col bg-[var(--bg-sidebar)] text-[#F6F3EC]">
         {/* Brand Header */}
-        <div className={cn('flex h-16 items-center border-b border-white/10 px-4', compact && 'justify-center px-2')}>
+        <div className={cn('flex h-14 shrink-0 items-center border-b border-white/10 px-4', compact && 'justify-center px-2')}>
           <NavLink to="/" className="flex min-w-0 items-center gap-2.5">
             <Logo size="md" inverted />
             {!compact && (
@@ -304,12 +304,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      {/* Desktop Sidebar */}
+    <div className="app-shell-root flex h-screen w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      {/* Desktop Sidebar — always pinned full viewport height */}
       <aside
         className={cn(
-          'no-print sticky top-0 hidden h-screen shrink-0 transition-all duration-200 lg:block',
-          sidebarCollapsed ? 'w-[68px]' : 'w-[248px]'
+          'no-print hidden h-screen shrink-0 overflow-hidden transition-all duration-200 lg:block',
+          sidebarCollapsed ? 'w-[68px]' : 'w-[244px]'
         )}
       >
         {renderSidebarContent(false)}
@@ -323,10 +323,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      {/* Main Content Area — independent vertical scroll */}
+      <div className="app-shell-scroll flex min-w-0 flex-1 flex-col overflow-y-auto overflow-x-clip">
         {/* Top App Header */}
-        <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 px-4 backdrop-blur-xs lg:px-6">
+        <header className="no-print sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 px-4 backdrop-blur-xs lg:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -544,12 +544,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Demo Banner */}
-        <div className="no-print border-b border-[var(--border-default)] bg-[var(--accent-brass-soft)]/55 px-4 py-1 text-[11px] text-[var(--accent-brass-ink)] lg:px-6">
+        <div className="no-print shrink-0 border-b border-[var(--border-default)] bg-[var(--accent-brass-soft)]/55 px-4 py-1 text-[11px] text-[var(--accent-brass-ink)] lg:px-5">
           <span className="font-medium">Local Demo Mode:</span> All records, payments, galleries, and permissions are simulated in browser storage. No external servers or cloud uploads are used.
         </div>
 
         {/* Page Content */}
-        <main className="flex-1 px-4 py-5 lg:px-6">{children}</main>
+        <main className="flex-1 px-4 py-4 lg:px-5">{children}</main>
       </div>
     </div>
   );

@@ -146,24 +146,28 @@ export function SettingsPage() {
             </div>
           </Card>
 
-          <Card className="p-5">
+          <Card className="p-4">
             <h3 className="mb-3 font-display text-base font-semibold">Reference Number Prefixes</h3>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-              {(Object.keys(profileForm.refFormats) as (keyof typeof profileForm.refFormats)[]).map((k) => (
-                <Field key={k} label={k.replace('Prefix', '')}>
-                  <Input
-                    disabled={!canEdit}
-                    value={profileForm.refFormats[k]}
-                    onChange={(e) =>
-                      setProfileForm({
-                        ...profileForm,
-                        refFormats: { ...profileForm.refFormats, [k]: e.target.value.toUpperCase() },
-                      })
-                    }
-                    className="font-mono text-xs"
-                  />
-                </Field>
-              ))}
+              {(Object.keys(profileForm.refFormats) as (keyof typeof profileForm.refFormats)[]).map((k) => {
+                const rawLabel = k.replace('Prefix', '');
+                const label = rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1);
+                return (
+                  <Field key={k} label={label}>
+                    <Input
+                      disabled={!canEdit}
+                      value={profileForm.refFormats[k]}
+                      onChange={(e) =>
+                        setProfileForm({
+                          ...profileForm,
+                          refFormats: { ...profileForm.refFormats, [k]: e.target.value.toUpperCase() },
+                        })
+                      }
+                      className="font-mono text-xs"
+                    />
+                  </Field>
+                );
+              })}
             </div>
           </Card>
 
