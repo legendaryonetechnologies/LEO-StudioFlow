@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #F8F6F1;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1EDE4;
+    --bg-elevated: #FCFBF8;
+    --bg-sidebar: #121210;
+    --text-primary: #141413;
+    --text-secondary: #5C584F;
+    --text-muted: #847E72;
+    --text-on-dark: #F6F3EC;
+    --border-default: #E4DDD0;
+    --border-strong: #CFC5B2;
+    --accent-brass: #9E7E3E;
+    --accent-brass-hover: #856830;
+    --accent-brass-soft: #F3ECDC;
+    --accent-brass-ink: #6E5422;
+    --ring-focus: rgba(158, 126, 62, 0.35);
+    --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.04), 0 4px 12px rgba(20, 20, 19, 0.03);
+    --shadow-elevated: 0 10px 30px rgba(20, 20, 19, 0.12);
+  }
+
+  .dark {
+    --bg-canvas: #0E0E0C;
+    --bg-surface: #171714;
+    --bg-subtle: #201F1B;
+    --bg-elevated: #1C1B17;
+    --bg-sidebar: #0A0A08;
+    --text-primary: #F5F2EB;
+    --text-secondary: #B5AFA2;
+    --text-muted: #827D71;
+    --text-on-dark: #F6F3EC;
+    --border-default: #2D2B25;
+    --border-strong: #3E3B32;
+    --accent-brass: #C6A664;
+    --accent-brass-hover: #D6B87A;
+    --accent-brass-soft: rgba(198, 166, 100, 0.14);
+    --accent-brass-ink: #DFC58C;
+    --ring-focus: rgba(198, 166, 100, 0.4);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-elevated: 0 12px 36px rgba(0, 0, 0, 0.55);
+  }
+
+  * {
+    border-color: var(--border-default);
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-display {
+    font-family: 'Playfair Display', Georgia, Cambria, serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Print styles for receipts, quotes, and reports */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #141413 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
+
+.print-only {
+  display: none;
+}
